@@ -443,7 +443,6 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.01em}
 #xmasBar .xb-row{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:12px var(--pad) 11px;text-align:center;max-width:1320px;margin:0 auto}
 #xmasBar .xb-msg{font-family:var(--serif);font-style:italic;font-size:clamp(.82rem,1.3vw,.95rem);letter-spacing:.01em;opacity:.95}
 #xmasBar .xb-msg strong{font-style:normal;font-weight:600}
-#xmasBar .xb-link{flex:none;font-family:var(--sans);font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--paper);border-bottom:1px solid rgba(243,233,221,.5);padding-bottom:2px;white-space:nowrap}
 body.xmas-active{padding-top:var(--xmas-bar-h,42px)}
 body.xmas-active .site-header{top:var(--xmas-bar-h,42px)}
 </style>
@@ -1190,7 +1189,7 @@ const GFORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSemZUwLhP53R-F3kP
   if(document.getElementById('xmasBar')) return;
   var bar = document.createElement('div');
   bar.id = 'xmasBar';
-  bar.innerHTML = '<div class="xb-row"><span class="xb-msg">Já estamos a aceitar encomendas para a <strong>Ceia de Natal</strong></span><a class="xb-link" href="#orcamento">Pedir orçamento</a></div>';
+  bar.innerHTML = '<div class="xb-row"><span class="xb-msg">Já estamos a aceitar encomendas para a <strong>Ceia de Natal</strong></span></div>';
   document.body.insertBefore(bar, document.body.firstChild);
   document.body.classList.add('xmas-active');
   function syncBarHeight(){ document.documentElement.style.setProperty('--xmas-bar-h', bar.offsetHeight+'px'); }
