@@ -455,6 +455,7 @@ body.xmas-active .site-header{top:var(--xmas-bar-h,42px)}
 .hero-actions{animation:mtUp .9s cubic-bezier(.16,1,.3,1) both;animation-delay:.36s}
 .mt-reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
 .mt-reveal.is-in{opacity:1;transform:translateY(0)}
+.foot .mt-reveal{opacity:1!important;transform:none!important}
 .menu .kit{padding:40px 34px 34px;background:var(--paper);border:1px solid var(--hair);transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s cubic-bezier(.16,1,.3,1),border-color .5s}
 .menu .kit:hover,.menu .kit:focus-visible{transform:translateY(-8px);box-shadow:0 34px 70px -34px rgba(113,77,54,.5);border-color:rgba(113,77,54,.4)}
 .menu .kit::before{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-bottom:18px;border:1px solid var(--hair);border-radius:50%;font-family:var(--sans);font-size:.62rem;letter-spacing:.06em;color:var(--muted);transition:border-color .4s,color .4s,background .4s;position:static!important;top:auto!important;left:auto!important}
@@ -1283,7 +1284,7 @@ const GFORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSemZUwLhP53R-F3kP
   window.addEventListener('resize', updateProgress);
   var grain = document.createElement('div'); grain.id = 'mtGrain';
   document.body.appendChild(grain);
-  var revealSelectors = ['#sobre .wrap > *','.occasions .wrap > *','.menu .kit','.gallery-head > *','.table-copy > *','.faq .wrap > h2','.faq dl > div','.foot .wrap > *'];
+  var revealSelectors = ['#sobre .wrap > *','.occasions .wrap > *','.menu .kit','.gallery-head > *','.table-copy > *','.faq .wrap > h2','.faq dl > div'];
   var targets = [];
   revealSelectors.forEach(function(sel){ document.querySelectorAll(sel).forEach(function(el){ targets.push(el); }); });
   targets.forEach(function(el, i){ el.classList.add('mt-reveal'); el.style.transitionDelay = (Math.min(i % 6, 5) * 70) + 'ms'; });
