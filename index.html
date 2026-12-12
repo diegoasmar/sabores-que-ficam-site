@@ -623,6 +623,10 @@ body{animation:mtBodyIn .45s ease both}
 <style id="kitModalCtaStyle">
 .kit-modal-cta{margin-top:28px;display:inline-flex}
 </style>
+<style id="uxAlignStyle">
+@media (min-width:900px){#qbar{display:none !important}}
+.kits .kit:nth-child(5):last-child{grid-column:2 / span 2}
+</style>
 </head>
 <body>
 
@@ -1070,10 +1074,11 @@ const GFORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSemZUwLhP53R-F3kP
   $('#year').textContent = new Date().getFullYear();
 
   /* header */
-  const header = $('#header'), hero = $('.hero'), qbar = $('#qbar'), quote = $('#orcamento');
+  const header = $('#header'), hero = $('.hero'), qbar = $('#qbar'), quote = $('#orcamento'), heroCopy = $('.hero-copy');
   let quoteVisible = false;
   function onScroll(){
-    header.classList.toggle('solid', window.scrollY > hero.offsetHeight - 80);
+    var heroCopyBottom = heroCopy ? heroCopy.getBoundingClientRect().bottom : 0;
+    header.classList.toggle('solid', window.scrollY > hero.offsetHeight - 80 || heroCopyBottom < header.offsetHeight);
     qbar.classList.toggle('show', window.scrollY > hero.offsetHeight * .6 && !quoteVisible);
   }
   new IntersectionObserver(e => { quoteVisible = e[0].isIntersecting; onScroll(); }, {threshold: 0.05}).observe(quote);
