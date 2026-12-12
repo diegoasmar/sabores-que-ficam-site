@@ -584,6 +584,36 @@ body{animation:mtBodyIn .45s ease both}
 .grp.open .items li:nth-child(7){transition-delay:.19s}
 .grp.open .items li:nth-child(8){transition-delay:.22s}
 </style>
+<style id="orcamentoPremiumStyle">
+.quote{position:relative;overflow:hidden}
+.quote::before{content:"";position:absolute;top:-20%;right:-10%;width:60%;padding-bottom:60%;border-radius:50%;background:radial-gradient(circle,rgba(243,233,221,.08),transparent 70%);pointer-events:none}
+.quote::after{content:"";position:absolute;bottom:-25%;left:-15%;width:55%;padding-bottom:55%;border-radius:50%;background:radial-gradient(circle,rgba(243,233,221,.05),transparent 70%);pointer-events:none}
+.quote .wrap{position:relative;z-index:1}
+.form{counter-reset:qstep}
+.form fieldset{counter-increment:qstep}
+.form legend{display:flex;align-items:center;gap:12px}
+.form legend::before{content:counter(qstep,decimal-leading-zero);display:flex;align-items:center;justify-content:center;width:30px;height:30px;flex:0 0 auto;border:1px solid rgba(255,255,255,.3);border-radius:50%;font-family:var(--sans);font-size:.62rem;font-weight:600;letter-spacing:.04em;color:rgba(255,255,255,.75)}
+.f label{transition:color .25s ease}
+.f:focus-within label{color:var(--paper)}
+.f input, .f textarea{background-image:linear-gradient(var(--paper),var(--paper));background-repeat:no-repeat;background-position:left bottom;background-size:0% 2px;transition:background-size .4s cubic-bezier(.16,1,.3,1), border-color .2s}
+.f input:focus, .f textarea:focus{background-size:100% 2px}
+.qprogress-wrap{margin-bottom:8px}
+.qprogress{margin:0 0 10px;height:3px;background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden}
+.qprogress-bar{height:100%;width:0%;background:var(--paper);border-radius:2px;transition:width .5s cubic-bezier(.16,1,.3,1)}
+.qprogress-label{font-family:var(--sans);font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.status.show{animation:qstatusIn .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes qstatusIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.status .qcheck{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.status .qcheck svg{width:20px;height:20px;color:var(--paper)}
+.status .qcheck path{stroke-dasharray:24;stroke-dashoffset:24;animation:qcheckDraw .5s .2s ease forwards}
+@keyframes qcheckDraw{to{stroke-dashoffset:0}}
+@media (max-width:640px){
+  .form legend::before{width:26px;height:26px;font-size:.58rem}
+  .form fieldset{margin-bottom:40px}
+  .form-foot{flex-direction:column;align-items:stretch}
+  .form-foot .btn{width:100%;justify-content:center;text-align:center}
+}
+</style>
 </head>
 <body>
 
@@ -1487,6 +1517,55 @@ const GFORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSemZUwLhP53R-F3kP
       });
       card.addEventListener('pointerleave', function(){ card.style.transform=''; });
     });
+  }
+})();
+</script>
+<script id="orcamentoPremiumScript">
+(function(){
+  if(window.__qPremiumPatch) return; window.__qPremiumPatch = true;
+  var form = document.getElementById('quoteForm');
+  if(!form) return;
+  var prog = document.createElement('div');
+  prog.className = 'qprogress-wrap';
+  prog.innerHTML = '<div class="qprogress"><div class="qprogress-bar" id="qprogressBar"></div></div><div class="qprogress-label" id="qprogressLabel">Preenchido: 0 de 0</div>';
+  form.insertBefore(prog, form.firstChild);
+  var bar = document.getElementById('qprogressBar');
+  var label = document.getElementById('qprogressLabel');
+  function isFilled(el){
+    if(!el.value) return false;
+    var v = el.value.trim();
+    if(!v) return false;
+    if(el.type === 'number') return (+v) > 0;
+    if(el.type === 'email') return el.checkValidity();
+    return true;
+  }
+  function update(){
+    var required = Array.prototype.slice.call(form.querySelectorAll('[required]'));
+    var total = required.length;
+    var filled = required.filter(isFilled).length;
+    var pct = total ? Math.round(filled/total*100) : 0;
+    bar.style.width = pct + '%';
+    label.textContent = 'Preenchido: ' + filled + ' de ' + total;
+  }
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+  update();
+  var statusEl = document.getElementById('status');
+  if(statusEl){
+    var mo = new MutationObserver(function(){
+      if(statusEl.classList.contains('show')){
+        setTimeout(update, 50);
+        var p = statusEl.querySelector('p');
+        var isSuccess = p && /Pedido enviado/.test(p.textContent);
+        if(isSuccess && !statusEl.querySelector('.qcheck')){
+          var chk = document.createElement('div');
+          chk.className = 'qcheck';
+          chk.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>';
+          statusEl.insertBefore(chk, statusEl.firstChild);
+        }
+      }
+    });
+    mo.observe(statusEl, {childList:true, attributes:true, attributeFilter:['class']});
   }
 })();
 </script>
