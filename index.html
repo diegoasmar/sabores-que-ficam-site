@@ -589,10 +589,6 @@ body{animation:mtBodyIn .45s ease both}
 .quote::before{content:"";position:absolute;top:-20%;right:-10%;width:60%;padding-bottom:60%;border-radius:50%;background:radial-gradient(circle,rgba(243,233,221,.08),transparent 70%);pointer-events:none}
 .quote::after{content:"";position:absolute;bottom:-25%;left:-15%;width:55%;padding-bottom:55%;border-radius:50%;background:radial-gradient(circle,rgba(243,233,221,.05),transparent 70%);pointer-events:none}
 .quote .wrap{position:relative;z-index:1}
-.form{counter-reset:qstep}
-.form fieldset{counter-increment:qstep}
-.form legend{display:flex;align-items:center;gap:12px}
-.form legend::before{content:counter(qstep,decimal-leading-zero);display:flex;align-items:center;justify-content:center;width:30px;height:30px;flex:0 0 auto;border:1px solid rgba(255,255,255,.3);border-radius:50%;font-family:var(--sans);font-size:.62rem;font-weight:600;letter-spacing:.04em;color:rgba(255,255,255,.75)}
 .f label{transition:color .25s ease}
 .f:focus-within label{color:var(--paper)}
 .f input, .f textarea{background-image:linear-gradient(var(--paper),var(--paper));background-repeat:no-repeat;background-position:left bottom;background-size:0% 2px;transition:background-size .4s cubic-bezier(.16,1,.3,1), border-color .2s}
